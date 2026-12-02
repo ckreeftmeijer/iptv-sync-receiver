@@ -1,6 +1,6 @@
 // Converts pieces of a film in the browser, in a thread of its own so the page
 // stays smooth: ffmpeg compiled for the browser (ffmpeg.wasm). Used by
-// src/lib/play-file.web.ts, which sends one small MKV or MP4 file at a time and gets
+// src/lib/playback/play-file.web.ts, which sends one small MKV or MP4 file at a time and gets
 // back the same seconds as MPEG-TS that Chrome can play: the picture as it
 // is, the sound (often Dolby, which Chrome can't play) as AAC.
 //
@@ -28,7 +28,7 @@ function load() {
 let log = [];
 
 // `name`: what the piece is called, so ffmpeg reads it as that kind (an MKV
-// piece, or an MP4 piece from src/lib/mp4.ts).
+// piece, or an MP4 piece from src/lib/playback/mp4.ts).
 self.onmessage = async ({ data: { id, input, args, name = 'in.mkv' } }) => {
   try {
     const ffmpeg = await load();
